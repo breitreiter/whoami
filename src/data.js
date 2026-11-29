@@ -26,6 +26,7 @@ window.SITE = {
 
   // Side projects — public repos. Renderer wraps text in a TermLink when href is set.
   now: [
+    { label: 'Auspex',     text: 'Find out whether your prompt, tool and docs changes help agents.', href: 'https://auspex.bot' },
     { label: 'dreamlands', text: 'A web-based narrative CRPG.',                    href: 'https://github.com/breitreiter/dreamlands' },
     { label: 'nb',         text: 'AI terminal swiss army knife.',                  href: 'https://github.com/breitreiter/nb' },
     { label: 'imp',        text: 'A coding harness for your coding harness.',      href: 'https://github.com/breitreiter/imp' },

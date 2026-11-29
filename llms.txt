@@ -16,6 +16,7 @@ Full-stack designer based in Austin, TX. Twenty years across UX, front-end, and 
 
 ## Side projects
 
+- [Auspex](https://auspex.bot): Find out whether your prompt, tool and docs changes help agents.
 - [dreamlands](https://github.com/breitreiter/dreamlands): A web-based narrative CRPG.
 - [nb](https://github.com/breitreiter/nb): AI terminal swiss army knife.
 - [imp](https://github.com/breitreiter/imp): A coding harness for your coding harness.
