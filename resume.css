@@ -1,15 +1,17 @@
 /* ATS-friendly resume styling.
-   Single column, system fonts, no decorative elements, no multi-column
-   layouts, no images. Plain enough that a parser sees clean text but
-   typographed enough that a human glance doesn't recoil. */
-
+   Single column, one sans family (Inter, bundled in fonts/), no decorative
+   elements, no multi-column layouts, no images. */
+@font-face { font-family: Inter; font-weight: 400; src: url(fonts/Inter-Regular.ttf); }
+@font-face { font-family: Inter; font-weight: 400; font-style: italic; src: url(fonts/Inter-Italic.ttf); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/Inter-SemiBold.ttf); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/Inter-Bold.ttf); }
 @page {
   size: letter;
   margin: 0.6in 0.75in;
 }
 
 body {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
   font-size: 10.5pt;
   line-height: 1.42;
   color: #000;
@@ -17,7 +19,7 @@ body {
 }
 
 h1 {
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
   font-size: 20pt;
   font-weight: 600;
   letter-spacing: 0.3pt;
@@ -28,11 +30,11 @@ h1 + p {
   margin: 0 0 14pt;
   font-size: 10pt;
   color: #333;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
 }
 
 h2 {
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
   font-size: 10.5pt;
   text-transform: uppercase;
   letter-spacing: 1.5pt;
@@ -43,7 +45,7 @@ h2 {
 }
 
 h3 {
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
   font-size: 11pt;
   font-weight: 700;
   margin: 10pt 0 1pt;
@@ -55,7 +57,7 @@ h3 + p {
   font-style: italic;
   font-size: 9.5pt;
   color: #444;
-  font-family: Georgia, serif;
+  font-family: Inter, Helvetica, Arial, sans-serif;
 }
 
 p { margin: 4pt 0; }
@@ -69,3 +71,10 @@ li { margin: 1pt 0; }
 a { color: #000; text-decoration: none; }
 
 strong { font-weight: 700; }
+
+/* One family: dates line is plain grey, not italic; code is not monospaced. */
+body { font-size: 10pt; }
+h3 + p { font-style: normal; color: #555; }
+code { font-family: inherit; }
+h3, h3 + p { break-after: avoid; }
+ul { break-inside: avoid; }

@@ -1,6 +1,6 @@
 # Joseph Breitreiter
 
-> Principal UX Designer, AI at Tricentis. Helping humans and AI understand each other and get stuff done.
+> Lead Designer at AppSignal. Helping humans and AI understand each other and get stuff done.
 
 Full-stack designer based in Austin, TX. Twenty years across UX, front-end, and back-end. Background in data sensemaking — how users sift through, draw conclusions, and build cases from large volumes of data. Current work focuses on how that task changes when an AI agent is in the loop.
 

@@ -6,7 +6,7 @@ window.SITE = {
     handle: 'breitreiter',
     host: 'dreamlands.org',
     name: 'Joseph Breitreiter',
-    role: 'Principal UX Designer, AI at Tricentis',
+    role: 'Lead Designer at AppSignal',
     location: 'Austin, TX',
     pronouns: 'he/him',
     status: 'Helping humans and AI understand each other and get stuff done.',
@@ -38,18 +38,34 @@ window.SITE = {
   // will pick up tone via tag--ongoing / tag--past (defined in site.css).
   work: [
     {
+      id: 'appsignal',
+      name: 'AppSignal',
+      tagline: 'Application monitoring for developers.',
+      status: 'ongoing',
+      version: '',
+      date: '2026 – present',
+      role: 'Lead Designer',
+      team: 'Small',
+      stack: ['Figma', 'Claude Code'],
+      body: [
+        "Designing AppSignal’s experience for AI agents alongside its human",
+        "one. Rebuilt the design system so coding agents can use it too."
+      ].join(' '),
+      links: [],
+    },
+    {
       id: 'tricentis',
       name: 'Tricentis',
       tagline: 'Enterprise software testing and quality automation.',
-      status: 'ongoing',
+      status: 'past',
       version: '',
-      date: '2025 – present',
+      date: '2025 – 2026',
       role: 'Principal UX Designer, AI',
       team: 'Enterprise',
       stack: ['Figma', 'C#', 'vibes'],
       body: [
-        "Designing and coordinating a unified experience for Tricentis’s AI",
-        "features. Ensuring our AI strategy centers and empowers humans."
+        "Designed and coordinated a unified experience for Tricentis’s AI",
+        "features. Kept our AI strategy centered on empowering humans."
       ].join(' '),
       links: [
         { label: 'case', href: 'case/qdash.html', display: 'qDash Dashboards' }

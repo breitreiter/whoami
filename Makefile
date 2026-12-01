@@ -4,8 +4,8 @@
 # Requires: pandoc, weasyprint  (sudo apt install pandoc weasyprint)
 resume: JBreitreiter_Resume.pdf
 
-JBreitreiter_Resume.pdf: resume.md resume.css
-	pandoc -s --css resume.css --metadata title="Joseph Breitreiter — Resume" -o resume.html $<
+JBreitreiter_Resume.pdf: resume.md resume.css $(wildcard fonts/*.ttf)
+	pandoc -s --css resume.css --metadata pagetitle="Joseph Breitreiter — Resume" -o resume.html $<
 	weasyprint resume.html $@
 	rm -f resume.html
 
