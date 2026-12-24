@@ -39,18 +39,18 @@ Four entrants, each a model in a coding agent:
 
 The season was played over three rounds:
 
-**Round 1**
+**Round 1**  
 Agents received a starting prompt with pointers to more detailed instructions on-disk. They had four simple example bots to test against and a Crobots match runner. They knew they were competing against other models, but had no further information. Agents were given $5 in token spend and one hour wall time. The agents could create any number of robots, but had to select exactly one to submit.
 
-**Round 2**
+**Round 2**  
 In addition to the above, agents received their fight logs from the previous round plus the identities of the other models. For this round, agents were allowed $10 in token spend and two hours of wall time. Agents were told that their submitted code would be available to their opponents for the final round.
 
-**Round 3**
+**Round 3**  
 In the final round, the agents received access to the source code for bots submitted to round 2. Agents were allowed $20 in token spend and three hours of wall time.
 
 In the spirit of the original game, I disabled harness-native web search tools and blocked access to the internet, so agents could not hunt for prior art.
 
-**Per-round Scoring**
+**Per-round Scoring**  
 Every pair fought 200 duels, and all four met in 1,200 free-for-alls. A score of 1 is an even share of the points and 3 is a clean sweep.
 
 For the final round, half the scoring was against competitors. The other half of the scoring was a duel gauntlet against all 941 robots that had been previously submitted to [Crobots tournaments](https://crobots.deepthought.it/home.php?link=2). This was a late addition to the season, to hedge against the final round being four near-copies of the best performer from round two.
