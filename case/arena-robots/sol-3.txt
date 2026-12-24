@@ -1,0 +1,84 @@
+int ang, rng, wx, wy, hd, turning, sx, sy, leg, stall, c, have, x1, y1, da, dr, pa0, pr0, px0, py0, ph0, cx0, cy0, hx, hy, timer, steerx, steery, hurt, pulse, since, scout, push, range0, pa, rr, av, rv, lastd, lasta, lastb, side;
+
+main()
+{
+  int t, dx, dy, k, ex, ey, vx, vy, n, r, cs, sn, rr;
+  ang = atan((500 - loc_y()) * 100000 / (501 - loc_x()));
+  if (loc_x() > 500) ang += 180;
+  hd=ang;
+  hx=cos(hd)/250; hy=sin(hd)/250;
+  drive(hd,100);
+  while(1) {
+    pulse++;
+    if(pulse>=2) {steer(); pulse=0;}
+    if (scan(ang, 10)) ;
+    else if (scan(ang + 21, 10)) { ang += 21; c += 76; }
+    else if (scan(ang - 21, 10)) { ang -= 21; c += 173; }
+    else {
+      ang += 40;
+      r = 0;
+      while (scan(ang, 10) == 0 && r < 9) { ang += 20; r += 1; if(!scan(ang,10)) ang+=20; }
+    }
+    if (scan(ang - 7, 7)) ang -= 7; else ang += 6;
+    if (scan(ang - 3, 3)) ang -= 3; else ang += 5;
+    if (r = scan(ang, 7)) {
+        rng=r;
+        if(r<260) {
+        n = 7;
+        while (cannon(ang, r) == 0 && n) {
+          n -= 1; if(t=scan(ang-10,10)) {ang-=5; r=t;}
+          else {
+            ang+=7;
+            if(t=scan(ang, 7)) r=t; else n=0;
+          }
+        }
+        } else {
+        n = 9;
+        while (cannon(ang,r+(-40)) == 0 && n) {
+          n -= 1; if(t=scan(ang-10,10)) {ang-=5; r=t+(t-r)/2;}
+          else {
+            ang+=7;
+            if(t=scan(ang, 7)) r=t; else n=0;
+          }
+        }
+        }
+    }
+  }
+}
+
+
+bearing(x,y)
+int x,y;
+{
+ int a;
+ if(x==0) return(90+180*(y<0));
+ a=atan(y*100000/x);
+ return(a+180*(x<0));
+}
+
+
+
+steer()
+{
+ int x,y,qx,qy,e,a,d,rr;
+ x=loc_x(); y=loc_y();
+ qx=x+hx;
+ qy=y+hy;
+ e=qx<38 | qx>999-38 | qy<38 | qy>999-38;
+
+ if(timer>0 & !e & speed()>0) {timer--; return(0);}
+ drive(hd,50-40*e);
+ d=rand(25)-12;
+
+ if(rng>0 & rng<785 & !e) a=ang+(120-26*(rng>370)+d)*(1-2*(sin(hd-ang)<0));
+ else a=bearing(500-x,500-y)+d;
+ qx=x+cos(a)/310;
+ qy=y+sin(a)/310;
+ if(qx<42 | qx>957 | qy<42 | qy>957) a=bearing(500-x,500-y)+d;
+ while(speed()>50) {if(rr=scan(ang,5)) {if(rr>48 & rr<240) cannon(ang,rr);}}
+ drive(a,50);
+ hd=a; hx=cos(a)/250; hy=sin(a)/250;
+ drive(a,100);
+ timer=15+rand(15);
+ return(1);
+}

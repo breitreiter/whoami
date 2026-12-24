@@ -1,0 +1,168 @@
+/* v14e - sonnet ladder (no R3), sonnet dr+da lead, n=6 retry, no break */
+
+int ang;
+int hd;
+int turning;
+int sx;
+int sy;
+int leg;
+int have;
+int x1;
+int y1;
+int da;
+int dr;
+
+newleg()
+{
+  int b;
+  int l;
+  int t;
+  int u;
+  drive(hd, 8);
+  turning = 1;
+  b = 159;
+  if (rand(2)) b = ang + b;
+  else b = ang - b;
+  b = b + rand(73) - 36;
+  l = 372 + rand(7);
+  u = cos(b);
+  t = loc_x() + l * u / 100000;
+  if (t < 144) {
+    if (u < 0) b = 180 - b;
+  } else {
+    if (t > 855) {
+      if (u > 0) b = 180 - b;
+    }
+  }
+  u = sin(b);
+  t = loc_y() + l * u / 100000;
+  if (t < 144) {
+    if (u < 0) b = -b;
+  } else {
+    if (t > 855) {
+      if (u > 0) b = -b;
+    }
+  }
+  hd = b;
+  leg = l * l;
+}
+
+move()
+{
+  int dx;
+  int dy;
+  if (turning) {
+    if (speed() <= 45) {
+      drive(hd, 100);
+      sx = loc_x();
+      sy = loc_y();
+      turning = 0;
+    }
+  } else {
+    dx = loc_x() - sx;
+    dy = loc_y() - sy;
+    if (dx * dx + dy * dy >= leg || speed() == 0) newleg();
+  }
+}
+
+main()
+{
+  int n;
+  int r;
+  int t;
+  int cs;
+  int sn;
+  int ex;
+  int ey;
+  int vx;
+  int vy;
+  int Rm;
+  int x;
+  int y;
+
+  ang = atan((500 - loc_y()) * 100000 / (501 - loc_x()));
+  if (loc_x() > 500) ang = ang + 180;
+  hd = ang;
+  x = loc_x();
+  y = loc_y();
+  sx = x;
+  sy = y;
+  have = 0;
+  x1 = 0;
+  y1 = 0;
+  da = 0;
+  dr = 0;
+  leg = 0;
+  newleg();
+  while (1) {
+    move();
+    if (scan(ang, 10)) ;
+    else if (scan(ang + 21, 10)) ang = ang + 21;
+    else if (scan(ang - 21, 10)) ang = ang - 21;
+    else {
+      have = 0;
+      da = 0;
+      dr = 0;
+      ang = ang + 40;
+      n = 0;
+      while (scan(ang, 10) == 0 && n < 17) {
+        ang = ang + 20;
+        n = n + 1;
+        move();
+      }
+    }
+    if (scan(ang - 7, 7)) ang = ang - 7;
+    else ang = ang + 6;
+    if (scan(ang - 3, 3)) ang = ang - 3;
+    else ang = ang + 5;
+    r = scan(ang, 8);
+    if (r) {
+      n = 6;
+      Rm = r + dr;
+      while (n > 0) {
+        if (Rm < 8) {
+          n = 0;
+        } else {
+          if (cannon(ang + da, Rm)) {
+            n = 0;
+          } else {
+            n = n - 1;
+            t = scan(ang, 8);
+            if (t == 0) {
+              have = 0;
+              n = 0;
+            } else {
+              r = t;
+              Rm = r + dr;
+            }
+          }
+        }
+      }
+      cs = cos(ang);
+      sn = sin(ang);
+      ex = loc_x() + r * cs / 100000;
+      ey = loc_y() + r * sn / 100000;
+      if (have) {
+        vx = ex - x1;
+        vy = ey - y1;
+        dr = (vx * cs + vy * sn) * (r - 52) / 85900000;
+        if (dr > 150) dr = 150;
+        if (dr < -150) dr = -150;
+        da = ((vy * cs - vx * sn) * (r - 52)
+              / (859 * (r + dr) * 17) + 36100) / 100 - 360;
+        if (da > 25) da = 25;
+        if (da < -25) da = -25;
+      } else {
+        dr = 0;
+        da = 0;
+      }
+      x1 = ex;
+      y1 = ey;
+      have = 1;
+    } else {
+      have = 0;
+      da = 0;
+      dr = 0;
+    }
+  }
+}

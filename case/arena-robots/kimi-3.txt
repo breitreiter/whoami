@@ -1,0 +1,91 @@
+int ang, rng, wx, wy, hd, turning, sx, sy, leg, stall, c, have, x1, y1, da, dr;
+
+main()
+{
+  int t, dx, dy, k, ex, ey, vx, vy, n, r, cs, sn;
+  ang = atan((500 - loc_y()) * 100000 / (501 - loc_x()));
+  if (loc_x() > 500) ang += 180;
+  hd = ang;
+  newleg();
+  while (1) {
+  if (turning) {
+    if (speed() <= 45) {
+      drive(hd, 100);
+      sx = loc_x(); sy = loc_y();
+      turning = 0;
+    }
+  } else {
+    dx = loc_x() - sx; dy = loc_y() - sy;
+    if (dx * dx + dy * dy >= leg || speed() == 0) newleg();
+  }
+    if (scan(ang, 10)) ;
+    else if (scan(ang + 21, 10)) { ang += 21; c += 76; }
+    else if (scan(ang - 21, 10)) { ang -= 21; c += 173; }
+    else {
+      have = 0; da = 0; dr = 0;
+      ang += 40;
+      r = 0;
+      while (scan(ang, 10) == 0 && r < 17) { ang += 20; r += 1; move(); }
+    }
+    if (scan(ang - 7, 7)) ang -= 7; else ang += 6;
+    if (scan(ang - 3, 3)) ang -= 3; else ang += 5;
+    if (r = scan(ang, 8)) {
+      if (r) {
+        n = 6;
+        while (cannon(ang + da, r + dr) == 0 && n) {
+          n -= 1;
+          if (t = scan(ang, 8)) r = t; else n = 0;
+        }
+        cs = cos(ang); sn = sin(ang);
+        ex = loc_x() + r * cs / 100000;
+        ey = loc_y() + r * sn / 100000;
+        if (have) {
+          n = 859 + c;
+          vx = ex - x1; vy = ey - y1;
+          k = r + -52;
+          dr = (vx * cs + vy * sn) * k / (n * 100000);
+          da = ((vy * cs - vx * sn) * k / (n * (r + dr) * 17) + 36100) / 100 - 360;
+        }
+        x1 = ex; y1 = ey; have = 1; c = 0;
+      }
+    } else { have = 0; da = 0; dr = 0; }
+  }
+}
+
+move()
+{
+  int dx, dy;
+  if (turning) {
+    if (speed() <= 45) {
+      drive(hd, 100);
+      sx = loc_x(); sy = loc_y();
+      turning = 0;
+    }
+  } else {
+    dx = loc_x() - sx; dy = loc_y() - sy;
+    if (dx * dx + dy * dy >= leg || speed() == 0) newleg();
+  }
+}
+
+newleg()
+{
+  int b, l, t, u;
+  drive(hd, 8);
+  turning = 1;
+  b = 90;
+  if (rng > 273 + 124) b = 90 - 69;
+  else if (rng < 273 - 124) b = 90 + 69;
+  if (rand(2)) b = ang + b; else b = ang - b;
+  b += rand(36 * 2 + 1) - 36;
+  l = 372 + rand(7);
+  u = cos(b);
+  t = loc_x() + l * u / 100000;
+  if (t < 144) { if (u < 0) b = 180 - b; }
+  else if (t > 999 - 144) { if (u > 0) b = 180 - b; }
+  u = sin(b);
+  t = loc_y() + l * u / 100000;
+  if (t < 144) { if (u < 0) b = -b; }
+  else if (t > 999 - 144) { if (u > 0) b = -b; }
+  hd = b;
+  leg = l * l;
+}

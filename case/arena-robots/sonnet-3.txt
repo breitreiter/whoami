@@ -1,0 +1,61 @@
+int mc, ang, sp, hd, st, sx, sy, leg, a0, r0, mc, dx, dy;
+main()
+{
+  int r, n, k;
+  hd = rand(360);
+  drive(hd, 100);
+  sx = loc_x(); sy = loc_y(); leg = 2000;
+  ang = atan((500 - sy) * 100000 / (501 - sx));
+  if (sx > 500) ang += 180;
+  while (1) {
+    
+    if (st) {
+      if (speed() <= 50) {
+        drive(hd, 100);
+        sx = loc_x(); sy = loc_y();
+        st = 0; sp = 0;
+      }
+    } else {
+      if ((dx = loc_x() - sx) * dx + (dy = loc_y() - sy) * dy >= leg) newleg();
+      else if (speed() == 0) { if ((sp += 1) > 3) newleg(); }
+    }
+    if (r = scan(ang, 10)) ;
+    else if (r = scan(ang += 20, 10)) ;
+    else if (r = scan(ang -= 40, 10)) ;
+    else {
+      r0 = 0;
+      ang += 60;
+      while ((r = scan(ang, 10)) == 0) ang += 20;
+    }
+    if (scan(ang - 5, 5)) ang -= 5; else ang += 5;
+    if (scan(ang - 4, 3)) ang -= 3; else ang += 3;
+    if (n = scan(ang, 5)) r = n;
+    {
+      if (r0) {
+        if (cannon(ang + (ang - a0) / 3, r + (r - r0) / 4)) { a0 = ang; r0 = r; }
+        else { mc = 0; }
+      } else {
+        if (cannon(ang, r)) { a0 = ang; r0 = r; }
+      }
+    }
+  }
+}
+
+newleg()
+{
+  int x, y, b, d;
+  x = 487 - loc_x(); y = 476 - loc_y();
+  if (x * x + y * y > 63207) {
+    b = atan(y * 100000 / (x + (x == 0)));
+    if (x < 0) b += 180;
+    b += rand(117) - 117 / 2;
+  } else {
+    b = hd + 179 + rand(11);
+    if (rand(2)) b = hd - 179 - rand(11);
+  }
+  d = 197 + rand(160);
+  leg = d * d;
+  hd = b;
+  drive(hd, 50);
+  st = 1;
+}

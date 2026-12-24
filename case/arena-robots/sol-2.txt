@@ -1,0 +1,155 @@
+int ang, rg, seek, lock, hd, timer, brake;
+int ex, ey, vx, vy, hx, hy, swept, hunt;
+
+bearing(x,y)
+int x,y;
+{
+ int a;
+ if(x==0) return(90+180*(y<0));
+ a=atan(y*100000/x);
+ return(a+180*(x<0));
+}
+
+int th, top, dc, stamp, prior, da, age, aa, rr, radial;
+
+plan(x,y,edge)
+int x,y,edge;
+{
+ int a,d,qx,qy;
+ drive(hd,50-40*edge);
+ d=rand(77)-77/2;
+ if(lock & rg<760 & !edge) {
+  d+=(rg<535)*33-(rg>770)*53;
+  a=ang+(107+d)*(rand(2)*2-1);
+ }
+ else a=bearing(500-x,500-y)+d;
+ qx=x+cos(a)/310;
+ qy=y+sin(a)/310;
+ if(qx<40 | qx>999-40 | qy<40 | qy>999-40) {
+  a=bearing(500-x,500-y)+d;
+ }
+ while(speed()>50) {}
+ drive(a,50);
+ hd=a;
+ hx=cos(a);
+ hy=sin(a);
+ drive(a,100);
+ timer=0+rand(5);
+ return(1);
+}
+
+steer()
+{
+ int x,y,qx,qy,edge;
+ x=loc_x();
+ y=loc_y();
+ qx=x+hx/165;
+ qy=y+hy/165;
+ edge=qx<36 | qx>999-36 | qy<36 | qy>999-36;
+ if(timer>0 & !edge & speed()>0) {
+  timer--;
+  return(0);
+ }
+ edge=plan(x,y,edge); return(edge);
+}
+
+quick(c)
+int c;
+{
+ int a,r;
+ if(rg=scan(c,2)) {stamp=0; ang=c; return(1);}
+ if(rg=scan(c+3,1)) {stamp=1; ang=c+3; return(1);}
+ if(rg=scan(c-3,1)) {stamp=2; ang=c-3; return(1);}
+ if(rg=scan(c+7,2)) {stamp=3; ang=c+7; return(1);}
+ if(rg=scan(c-7,2)) {stamp=4; ang=c-7; return(1);}
+ if(rg=scan(c+13,3)) {stamp=5; ang=c+13; return(1);}
+ if(rg=scan(c-13,3)) {stamp=6; ang=c-13; return(1);}
+ return(0);
+}
+
+main()
+{
+ int ok,c,i,started,oldang,oldrg,t,turn,u,v,d,l,k,m,g,h;
+ seek=rand(360);
+ hd=bearing(500-loc_x(),500-loc_y());
+ hx=cos(hd);
+ hy=sin(hd);
+ drive(hd,100);
+ while(1) {
+  turn=steer();
+
+  ok=0;
+  if(lock) {
+   c=ang;
+   if(!turn) c+=da*160/age;
+   ok=quick(c);
+   if(!ok) {
+    if(scan(c+28,10)) ok=quick(c+28);
+    else if(scan(c-28,10)) ok=quick(c-28);
+   }
+  }
+  if(!ok) {
+   lock=0;
+   i=0;
+   while(i<10 & !ok) {
+    c=seek;
+    seek+=20;
+    if(scan(c,10)) ok=quick(c);
+    i++;
+   }
+  }
+  if(ok & rg<245) {
+   h=rg+1;
+   if(h<48) h=48;
+   cannon(ang,h);
+   lock=1;
+   da=0;
+   radial=0;
+   ok=0;
+  }
+  if(ok) {
+   if(turn) da=da*50/100;
+   oldang=ang;
+   oldrg=rg;
+   c=ang+da*85/age;
+   i=1;
+   while(i>0) i--;
+   if(rg=scan(c,1)) {stamp=0; ang=c;}
+   else if(rg=scan(c+4,2)) {stamp=1; ang=c+4;}
+   else if(rg=scan(c-4,2)) {stamp=2; ang=c-4;}
+   else if(rg=scan(c+9,2)) {stamp=3; ang=c+9-1;}
+   else if(rg=scan(c-9,2)) {stamp=4; ang=c-9+1;}
+   else if(rg=scan(c+15,3)) {stamp=5; ang=c+15-1;}
+   else if(rg=scan(c-15,3)) {stamp=6; ang=c-15+1;}
+   if(rg) {
+
+
+ d=112+stamp*16;
+ l=ang-oldang;
+ k=(rg*26+168*64)/d;
+ m=(rg+24)*5/50;
+ g=hd-ang;
+ u=rg+(rg-oldrg)*k/64+cos(g)*m/100000;
+ v=oldrg*l*k/3667+sin(g)*m/100000+rg/95;
+ h=sqrt(u*u+v*v);
+ if(h>14 & h<713) {
+  oldang=atan(v*105000/u)+180*(u<0);
+  if(u==0) oldang=90+180*(v<0);
+  if(h<48+1) h=48+1;
+  cannon(ang+oldang,h);
+ }
+ da=l;
+ age=d;
+
+
+    lock=1;
+   }
+   else {
+    ang=oldang;
+    rg=oldrg;
+    lock=1;
+    da=0;
+   }
+  }
+ }
+}

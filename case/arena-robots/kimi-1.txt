@@ -1,0 +1,60 @@
+/* Vesper reactive direct: refined direct fire and reversal when hit. */
+int ang;
+int dir;
+int lastd;
+main()
+{
+  int r;
+  int q;
+  int a;
+  int end;
+  int found;
+  ang = rand(360);
+  dir = 0;
+  lastd = damage();
+  drive(dir, 50);
+  while (1) {
+    if (damage() != lastd) {
+      lastd = damage();
+      dir = (dir + 180) % 360;
+      drive(dir, 50);
+    }
+    if (loc_x() > 850 && dir == 0) { dir = 90; drive(dir, 50); }
+    if (loc_y() > 850 && dir == 90) { dir = 180; drive(dir, 50); }
+    if (loc_x() < 150 && dir == 180) { dir = 270; drive(dir, 50); }
+    if (loc_y() < 150 && dir == 270) { dir = 0; drive(dir, 50); }
+    r = scan(ang, 5);
+    if (r > 0) {
+      a = ang - 10;
+      end = ang + 10;
+      found = 0;
+      while (a <= end && found == 0) {
+        q = scan(a, 1);
+        if (q > 0) {
+          ang = a;
+          r = q;
+          found = 1;
+        }
+        a += 2;
+      }
+      if (r <= 700)
+        cannon(ang, r);
+      else {
+        ang += 10;
+        if (loc_x() > 150 && loc_x() < 850 && loc_y() > 150 && loc_y() < 850) {
+          if (ang <= 45 || ang >= 315)
+            dir = 0;
+          else if (ang < 135)
+            dir = 90;
+          else if (ang < 225)
+            dir = 180;
+          else
+            dir = 270;
+          drive(dir, 50);
+        }
+      }
+    } else
+      ang += 10;
+    ang %= 360;
+  }
+}

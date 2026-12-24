@@ -1,0 +1,214 @@
+/* gambit v7 - v6 minus tactical jitter (jitter destabilized own track) */
+
+int st;
+int tb;
+int tr;
+int vr;
+int wa;
+int ls;
+int sd;
+int dm;
+int ha;
+int mv;
+int fr;
+int pz;
+int pb;
+int hd;
+
+main()
+{
+  int s;
+  int dr;
+  int da;
+  int R;
+  int A;
+  int x;
+  int y;
+  int z;
+
+  st = 0;
+  tb = 0;
+  tr = 0;
+  vr = 0;
+  wa = 0;
+  ls = 0;
+  sd = 1;
+  dm = damage();
+  ha = rand(360);
+  hd = ha;
+  mv = 2;
+  fr = 1;
+  pz = 0;
+  pb = 0;
+  drive(ha, 50);
+
+  while (1) {
+
+    if (st == 1) {
+      A = tb + wa;
+      s = scan(A, 2);
+      if (s == 0) {
+        s = scan(A, 7);
+        if (s > 0) {
+          z = A + 4;
+          if (scan(z, 2) > 0) A = z;
+          else {
+            z = A - 4;
+            if (scan(z, 2) > 0) A = z;
+            else {
+              z = A + 6;
+              if (scan(z, 2) > 0) A = z;
+              else {
+                z = A - 6;
+                if (scan(z, 2) > 0) A = z;
+              }
+            }
+          }
+        }
+      }
+      if (s > 0) {
+        if (scan(A, 0) == 0) {
+          if (scan(A - 1, 0) > 0) A = A - 1;
+          else {
+            if (scan(A + 1, 0) > 0) A = A + 1;
+            else {
+              if (scan(A - 2, 0) > 0) A = A - 2;
+              else {
+                if (scan(A + 2, 0) > 0) A = A + 2;
+              }
+            }
+          }
+        }
+        ls = 0;
+        pz = 0;
+        dr = s - tr;
+        da = A - tb;
+        if (da > 180) da = da - 360;
+        if (da < -180) da = da + 360;
+        if (dr > 250 || dr < -250 || da > 70 || da < -70) {
+          vr = 0;
+          wa = 0;
+        } else {
+          vr = (vr + dr * 30) / 4;
+          wa = (wa + da * 3) / 4;
+          if (dr * 10 > vr + 100 || dr * 10 < vr - 100) vr = dr * 10;
+          if (da > wa + 30 || da < wa - 30) wa = da;
+        }
+        tb = A;
+        tr = s;
+        if (tb >= 360) tb = tb - 360;
+        if (tb < 0) tb = tb + 360;
+      } else {
+        ls = ls + 1;
+        if (ls == 1) {
+          pb = A;
+          pz = 0;
+        }
+        if (ls > 1 && ls < 7) {
+          z = pz - 2;
+          A = pb + z * 6;
+          s = scan(A, 3);
+          if (s > 0) {
+            ls = 0;
+            pz = 0;
+            tb = A;
+            tr = s;
+            vr = 0;
+            wa = 0;
+          } else {
+            pz = pz + 1;
+          }
+        }
+        if (ls >= 8) {
+          st = 0;
+          ha = tb;
+          ls = 0;
+        }
+      }
+    } else {
+      ha = ha + 14;
+      if (ha >= 360) ha = ha - 360;
+      s = scan(ha, 7);
+      if (s > 0) {
+        st = 1;
+        tb = ha;
+        tr = s;
+        vr = 0;
+        wa = 0;
+        ls = 0;
+        pz = 0;
+      }
+    }
+
+    fr = fr - 1;
+    if (fr <= 0) {
+      fr = 1;
+      if (st == 1 && ls == 0) {
+        R = tr + vr * tr / 7500;
+        if (R > 60) R = tr + vr * R / 7500;
+        if (R >= 80 && R <= 690) {
+          da = wa * R / 750;
+          if (da < 55 && da > -55) {
+            A = tb + da;
+            cannon(A, R);
+          }
+        }
+      }
+    }
+
+    x = loc_x();
+    y = loc_y();
+    if (x < 90) {
+      hd = 0;
+      drive(hd, 50);
+    } else {
+      if (x > 909) {
+        hd = 180;
+        drive(hd, 50);
+      } else {
+        if (y < 90) {
+          hd = 90;
+          drive(hd, 50);
+        } else {
+          if (y > 909) {
+            hd = 270;
+            drive(hd, 50);
+          } else {
+            mv = mv - 1;
+            if (mv <= 0) {
+              mv = 2;
+              z = damage();
+              if (z != dm) {
+                dm = z;
+                sd = -sd;
+              }
+              if (st == 1) {
+                if (tr < 300) hd = tb + 180 + 30 * sd;
+                else {
+                  if (tr > 600) hd = tb + 15 * sd;
+                  else hd = tb + 90 * sd;
+                }
+              } else {
+                z = 500 - x;
+                x = 500 - y;
+                if (z * z + x * x < 8100) hd = ha + 90;
+                else {
+                  if (z == 0) {
+                    if (x > 0) hd = 90;
+                    else hd = 270;
+                  } else {
+                    if (z > 0) hd = atan(x * 100000 / z);
+                    else hd = 180 + atan(x * 100000 / z);
+                  }
+                }
+              }
+              drive(hd, 50);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* end of gambit v6 */
