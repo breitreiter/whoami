@@ -24,9 +24,10 @@ window.SITE = {
     "prototyping: equally happy in Figma, a code editor, or five Claude Code sessions."
   ].join(' '),
 
-  // Side projects — public repos. Renderer wraps text in a TermLink when href is set.
+  // Side projects — public repos and write-ups. Renderer wraps text in a TermLink when href is set.
   now: [
     { label: 'Auspex',     text: 'Find out whether your prompt, tool and docs changes help agents.', href: 'https://auspex.bot' },
+    { label: 'crobots',    text: 'Four AI models on a programming game from 1985.', href: 'case/arena.html' },
     { label: 'dreamlands', text: 'A web-based narrative CRPG.',                    href: 'https://github.com/breitreiter/dreamlands' },
     { label: 'nb',         text: 'AI terminal swiss army knife.',                  href: 'https://github.com/breitreiter/nb' },
     { label: 'imp',        text: 'A coding harness for your coding harness.',      href: 'https://github.com/breitreiter/imp' },

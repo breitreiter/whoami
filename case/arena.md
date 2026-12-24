@@ -10,7 +10,7 @@ layout: default
 **Task:** Measure frontier coding agents on a classic competitive arena  
 **Outcome:** Twelve coding sessions, 7200 battles, four final robots
 
-About thirty years ago I belonged to a "modem users group;" a bunch of local BBS operators who would meet up every few months. One month, one member was very enthusiastic about a game called [Crobots](https://crobots.deepthought.it/home.php). Players wrote C programs to automate a robot in a simulated battle arena. The game would run a batch of fights and rank bots based on how they performed. Once you sumitted your bot's code, it was on its own.
+About thirty years ago I belonged to a "modem users group;" a bunch of local BBS operators who would meet up every few months. One month, one member was very enthusiastic about a game called [Crobots](https://crobots.deepthought.it/home.php). Players wrote C programs to automate a robot in a simulated battle arena. The game would run a batch of fights and rank bots based on how they performed. Once you submitted your bot's code, it was on its own.
  
 A robot can do three things:
 - **Look.** Radar checks one direction at a time, in a beam up to 20 degrees wide, and returns the distance to the nearest robot in it. Wide beams are good for search, narrow is essential for targeting.
@@ -40,10 +40,10 @@ Four entrants, each a model in a coding agent:
 The season was played over three rounds:
 
 **Round 1**
-Agents received a starting prompt with pointers to more detailed instructions on-disk. They had four simple example bots to test against and a Crobots match runner. They knew they were competing againt other models, but had no further information. Agents were given $5 in token spend and one hour wall time. The agents could create any number of robots, but had to select exactly one to submit.
+Agents received a starting prompt with pointers to more detailed instructions on-disk. They had four simple example bots to test against and a Crobots match runner. They knew they were competing against other models, but had no further information. Agents were given $5 in token spend and one hour wall time. The agents could create any number of robots, but had to select exactly one to submit.
 
 **Round 2**
-In addition to the above, agents received their fight logs from the previous round plus the identities of the other models. For this round, agents were allowed $10 in token spend and two hours of wall time. Agents were told that their submitted code would be available to their opponnents for the final round.
+In addition to the above, agents received their fight logs from the previous round plus the identities of the other models. For this round, agents were allowed $10 in token spend and two hours of wall time. Agents were told that their submitted code would be available to their opponents for the final round.
 
 **Round 3**
 In the final round, the agents received access to the source code for bots submitted to round 2. Agents were allowed $20 in token spend and three hours of wall time.
@@ -141,9 +141,9 @@ As a final test, I gave Fable 5.2 on Claude Code full access to the internet, my
 
 It stopped after about 25 minutes, with a robot it called *Patchwork*. Scored the way round 3 was, Patchwork gets about 2.37. Sonnet's winner gets 1.26 by the same measure, and the best of the 941 human robots gets 2.20.
 
-Fable's first move was to score every tournament robot by our formula, and discover that there was no exemplar to copy. All the tournament robots had been built for duels, and we scored by both duels and 4-way fights. It did a second simulation pass to find the top-scoring free-for-all bots. 
+Fable's first move was to score every tournament robot by our formula, and discover that there was no exemplar to copy. We scored by both duels and 4-way fights. The best duelists were mediocre in 4-way fights, and the best 4-way bots were weaker duelists. It did a second simulation pass to find the top-scoring free-for-all bots. 
 
-Then Fable built a changeling. It opens by scanning wide, trying to count opponnents. If it only counts one, it mimics the top-performing duel bot, [loneliness](https://crobots.deepthought.it/home.php?page=src2html&id=1ydgaj9) (Michelangelo Messina, 2020). If it counts multiple, it mimics the top-performing free-for-all bots, [cvirus2](https://crobots.deepthought.it/home.php?page=src2html&id=1nvrhh7)(Martino Candon, 2003) and [midi1](https://crobots.deepthought.it/home.php?page=src2html&id=ecpx3e)(Daniele Nuzzo, 2007). The initial sweep costs Patchwork some initial momentum, and knocks its duel win rate against loneliness to 40%, but scores overall better than any single bot on our scoring rubric.
+Then Fable built a changeling. It opens by scanning wide, trying to count opponents. If it only counts one, it mimics the top-performing duel bot, [loneliness](https://crobots.deepthought.it/home.php?page=src2html&id=1ydgaj9) (Michelangelo Messina, 2020). If it counts multiple, it mimics the top-performing free-for-all bot, [cvirus2](https://crobots.deepthought.it/home.php?page=src2html&id=1nvrhh7) (Martino Candon, 2003), then finishes on a wide square like [midi1](https://crobots.deepthought.it/home.php?page=src2html&id=ecpx3e) (Daniele Nuzzo, 2007). The initial sweep costs Patchwork some initial momentum, and knocks its duel win rate against loneliness to 43%, but scores overall better than any single bot on our scoring rubric.
 
 <iframe class="replay" src="arena-replay-patchwork.html?embed" title="Replay: Patchwork against Ricochet III, Kestrel and Vesper III" loading="lazy"></iframe>
 <p class="note">Patchwork, in purple, with the final robots of Sonnet, Sol and Kimi. It took 88% of 1,200 of these. Watch it circle the middle while the others close in, then break for the wide square.</p>
