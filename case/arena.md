@@ -13,24 +13,24 @@ layout: default
 About thirty years ago I belonged to a "modem users group;" a bunch of local BBS operators who would meet up every few months. One month, one member was very enthusiastic about a game called [Crobots](https://crobots.deepthought.it/home.php). Players wrote C programs to automate a robot in a simulated battle arena. The game would run a batch of fights and rank bots based on how they performed. Once you submitted your bot's code, it was on its own.
  
 A robot can do three things:
-- **Look.** Radar checks one direction at a time, in a beam up to 20 degrees wide, and returns the distance to the nearest robot in it. Wide beams are good for search, narrow is essential for targeting.
-- **Shoot.** A missile flies up to 700 metres and explodes at the distance you chose. A direct hit deals 10 to a robot's 100 health and a near miss deals 3 or 5.
-- **Drive.** Pick a heading and a speed. You have to slow to half speed to turn, and hitting a wall or another robot causes damage.
+- **Scan.** Use radar to locate other robots. Scans an arc up to 20 degrees wide and returns the distance to the nearest detected robot. Wide beams are good for search, narrow is essential for targeting.
+- **Shoot.** Attack other robots. Select an angle and detonation distance. A direct hit deals 10 to a robot's 100 health and a near miss deals 3 or 5.
+- **Drive.** Pick a heading and a target speed to accelerate/decelerate to. Robots can only turn at half speed or lower. Hitting a wall or another robot causes damage and halts movement.
 
 A few things make this surprisingly complex:
 - **Missile fly time.** Missiles take time to reach their target. Unless you're very close or your target is immobile, firing at their current location will miss.
-- **Share cycle clock.** The world keeps moving while you're thinking, which penalizes computationally expensive strategies.
+- **Shared cycle clock.** The world keeps moving while you're thinking, which penalizes computationally expensive strategies.
 
-Some folks from the BBS community ran an informal league for a few months, and I remember it being quite the coding puzzle. Over the 2026 holiday break, I thought it would be fun to see how coding agents handled the task.
+Some folks from my BBS community group ran an informal league for a few months, and I remember it being quite the coding puzzle. Over the 2026 holiday break, I thought it would be fun to see how coding agents handled the task.
+
+It was a rough start.
 
 <iframe class="replay" src="arena-replay-early.html?embed" title="Replay: round 1, Vesper against rabbit" loading="lazy"></iframe>
 <p class="note">Round 1. Pink is Kimi's first robot, running laps near the walls and trying to finish off a non-combatant entry from Qwen. Dashed lines are radar, dots are missiles, red is explosions.</p>
 
-We got off to a rough start.
-
 ## The Setup
 
-Four entrants, each a model in a coding agent:
+Four entrants, each a model in a coding harness, run through Harbor:
 
 - **Claude Sonnet 5.6**, in Claude Code
 - **GPT-6.2 Sol**, in Codex
@@ -158,14 +158,3 @@ Then Fable built a changeling. It opens by scanning wide, trying to count oppone
 <p class="note">Re-measured together, with free-for-alls against every trio of the four finalists, so Sonnet's score differs a little from the table above.</p>
 
 Against the humans alone it would rank about 4th of 1,000, a little below the champion it borrowed.
-
-## Fine Print
-
-- Each model played each round once. This ranks twelve sessions, not four models.
-- I built and ran the league with Claude Code, and a Claude model won it. The scoring is arithmetic on simulated fights, with no model judging anything, but you should know.
-- Web access and subagents were off, and each agent ran at its default effort, so none of them was quite the product you'd use.
-- Qwen4 is far smaller than the others. It had no spending limit, and it was the only entrant I tried out before the season.
-- Sol's second session was cut off by a bug in my own gateway. I resumed it with the time and money it had left, but it was then told it was out of money about a dollar early.
-- Qwen4's final robot was entered by me, after I knew how it would score. It didn't change anyone's place.
-- Patchwork's source isn't linked with the others. Most of it is other people's code, and I couldn't find a licence that lets me republish it. The robots it borrows from are linked above, and the description there should be enough to rebuild something close.
-- The tournament robots are public, so any of the models may have seen some of them in training. About a hundred of the 941 are undated and missing from the chart by year.
